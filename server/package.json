@@ -1,0 +1,10 @@
+{
+  "name": "server",
+  "type": "module",
+  "scripts": {
+    "migrate": "node --env-file=.env src/database/migrate.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}
