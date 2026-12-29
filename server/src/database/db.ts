@@ -20,5 +20,6 @@ export const schema = {
   ...trust,
   ...support,
 };
-export const pool = new pg.Pool({ connectionString: env.url });
+export const pool = new pg.Pool({ connectionString: env.DATABASE_URL });
 export const db = drizzle(pool, { schema });
+export type Db = typeof db;
