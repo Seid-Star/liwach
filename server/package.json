@@ -1,19 +1,36 @@
 {
   "name": "server",
+  "private": true,
   "type": "module",
   "scripts": {
+    "dev": "tsx watch --env-file=.env src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file=.env dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:db": "tsx --env-file=.env --test tests/constraints.test.js",
     "db:gen": "node --env-file=.env node_modules/drizzle-kit/bin.cjs generate",
     "db:migrate": "node --env-file=.env node_modules/drizzle-kit/bin.cjs migrate",
-    "db:seed": "node --env-file=.env src/database/seed/access.js",
-    "db:dbml": "node --env-file=.env src/database/dbml.js"
+    "db:seed": "tsx --env-file=.env src/database/seed/access.ts",
+    "db:demo": "tsx --env-file=.env src/database/seed/demo.js",
+    "db:dbml": "tsx --env-file=.env src/database/dbml.js"
   },
   "dependencies": {
     "drizzle-orm": "^0.44.0",
-    "pg": "^8.13.0"
+    "express": "^5.1.0",
+    "pg": "^8.13.0",
+    "zod": "^4.0.0"
   },
   "devDependencies": {
-    "@dbml/core": "^13.1.1",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "@types/supertest": "^6.0.0",
     "drizzle-dbml-generator": "^0.10.0",
-    "drizzle-kit": "^0.31.0"
+    "drizzle-kit": "^0.31.0",
+    "supertest": "^7.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
   }
 }
