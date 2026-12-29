@@ -14,6 +14,10 @@
     "db:seed": "tsx --env-file=.env src/database/seed/access.ts",
     "db:demo": "tsx --env-file=.env src/database/seed/demo.js",
     "db:dbml": "tsx --env-file=.env src/database/dbml.js"
+    "db:seed": "node --env-file=.env src/database/seed/access.js",
+    "db:dbml": "node --env-file=.env src/database/dbml.js",
+    "db:demo": "node --env-file=.env src/database/seed/demo.js",
+    "test:db": "node --env-file=.env --test"
   },
   "dependencies": {
     "drizzle-orm": "^0.44.0",
