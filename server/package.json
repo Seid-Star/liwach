@@ -5,7 +5,9 @@
     "db:gen": "node --env-file=.env node_modules/drizzle-kit/bin.cjs generate",
     "db:migrate": "node --env-file=.env node_modules/drizzle-kit/bin.cjs migrate",
     "db:seed": "node --env-file=.env src/database/seed/access.js",
-    "db:dbml": "node --env-file=.env src/database/dbml.js"
+    "db:dbml": "node --env-file=.env src/database/dbml.js",
+    "db:demo": "node --env-file=.env src/database/seed/demo.js",
+    "test:db": "node --env-file=.env --test"
   },
   "dependencies": {
     "drizzle-orm": "^0.44.0",
