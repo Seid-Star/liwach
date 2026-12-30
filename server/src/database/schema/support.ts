@@ -5,13 +5,9 @@ import {
   text,
   boolean,
   jsonb,
-  smallint,
-  primaryKey,
   index,
-  uniqueIndex,
-  check,
 } from "drizzle-orm/pg-core";
-import { sql } from "drizzle-orm";
+
 import { pk, ts, tz, fk } from "./_h.js";
 import { tkStatus, tkPrio } from "./enums.js";
 import { users } from "./identity.js";

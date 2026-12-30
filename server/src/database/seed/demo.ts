@@ -35,7 +35,7 @@ await db.insert(s.profiles).values(
 
 const R = await db.select().from(s.roles),
   r = Object.fromEntries(R.map((x) => [x.name, x.id]));
-const grant = {
+const grant: Record<string, string[]> = {
   seid: ["user", "superadmin"],
   sebonsa: ["user", "moderator"],
   ibrahim: ["user", "support"],
@@ -85,9 +85,9 @@ const I = await db
       categoryId: c[k],
       title,
       description: `${title} in good shape`,
-      condition: "GOOD",
+      condition: "GOOD" as const, 
       city: "Adama",
-      status: "ACTIVE",
+      status: "ACTIVE" as const,
     })),
   )
   .returning();
@@ -142,7 +142,7 @@ await db
   .insert(s.reservations)
   .values(
     [it["Scientific calculator"], it["Database systems book"]].map(
-      (itemId) => ({ itemId, exchangeId: ex.id, status: "CONSUMED" }),
+      (itemId) => ({ itemId, exchangeId: ex.id, status: "CONSUMED" as const }),
     ),
   );
 await db

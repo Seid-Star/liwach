@@ -14,15 +14,13 @@
     "db:seed": "tsx --env-file=.env src/database/seed/access.ts",
     "db:demo": "tsx --env-file=.env src/database/seed/demo.js",
     "db:dbml": "tsx --env-file=.env src/database/dbml.js"
-    "db:seed": "node --env-file=.env src/database/seed/access.js",
-    "db:dbml": "node --env-file=.env src/database/dbml.js",
-    "db:demo": "node --env-file=.env src/database/seed/demo.js",
-    "test:db": "node --env-file=.env --test"
   },
   "dependencies": {
+    "@asteasolutions/zod-to-openapi": "^9.3.0",
     "drizzle-orm": "^0.44.0",
     "express": "^5.1.0",
     "pg": "^8.13.0",
+    "swagger-ui-express": "^5.0.1",
     "zod": "^4.0.0"
   },
   "devDependencies": {
@@ -30,6 +28,7 @@
     "@types/node": "^22.0.0",
     "@types/pg": "^8.11.0",
     "@types/supertest": "^6.0.0",
+    "@types/swagger-ui-express": "^4.1.8",
     "drizzle-dbml-generator": "^0.10.0",
     "drizzle-kit": "^0.31.0",
     "supertest": "^7.0.0",
