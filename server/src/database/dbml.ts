@@ -29,7 +29,10 @@ const col = {
   trust_admin: "#EF4444",
 };
 let g = "\n";
-for (const [n, m] of Object.entries(mods)) {
+for (const [n, m] of Object.entries(mods) as [
+  keyof typeof mods,
+  (typeof mods)[keyof typeof mods]
+][]) {
   const t = Object.values(m)
     .filter((x) => is(x, PgTable))
     .map((x) => getTableConfig(x).name);
