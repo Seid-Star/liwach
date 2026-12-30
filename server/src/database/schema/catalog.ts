@@ -11,6 +11,7 @@ import {
   index,
   uniqueIndex,
   check,
+  AnyPgColumn,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import { pk, ts, tz, fk } from "./_h.js";
@@ -21,7 +22,7 @@ export const categories = pgTable(
   "categories",
   {
     id: pk(),
-    parentId: fk("parent_id", () => categories.id),
+    parentId: fk("parent_id", (): AnyPgColumn => categories.id),
     name: varchar("name", { length: 60 }).notNull(),
     slug: varchar("slug", { length: 60 }).notNull().unique(),
     active: boolean("active").notNull().default(true),
