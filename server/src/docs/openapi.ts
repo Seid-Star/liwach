@@ -8,8 +8,6 @@ import {
 
 import {z} from "zod";
 
-
-
 extendZodWithOpenApi(z);
 
 
