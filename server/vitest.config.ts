@@ -1,11 +1,9 @@
+import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   test: {
     include: ["src/**/*.test.ts"],
-    env: {
-      NODE_ENV: "test",
-      DATABASE_URL: "postgres://postgres:password@localhost:5432/liwach",
-    },
+    env: { ...loadEnv(mode, process.cwd(), ""), NODE_ENV: "test" },
   },
-});
+}));
