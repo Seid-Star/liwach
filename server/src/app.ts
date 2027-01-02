@@ -4,6 +4,8 @@ import { errorHandler } from "./middleware/error.js";
 import { requestId } from "./middleware/requestId.js";
 import { securityMiddleware } from "./middleware/security.js";
 import { router } from "./routes.js";
+import { docsRouter } from "./docs/routes.js";
+import "./docs/endpoints.js";
 
 export const app = express();
 
@@ -21,5 +23,6 @@ app.use(requestId);
 app.use(...securityMiddleware);
 app.use(express.json({ limit: "1mb" }));
 app.use("/api/v1", devUser, router);
+app.use("/docs", docsRouter);
 app.use(notFound);
 app.use(errorHandler);
