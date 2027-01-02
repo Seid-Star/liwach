@@ -1,5 +1,8 @@
 import request from "supertest";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { listNotifications } from "./modules/notifications/notifications.service.js";
+import { getBlockedUsers } from "./modules/blocks/blocks.service.js";
+import { getReviewsByUser } from "./modules/reviews/reviews.service.js";
 
 vi.mock("./modules/categories/categories.service.js", () => ({
   getAllCategories: vi.fn(),
@@ -11,6 +14,18 @@ vi.mock("./modules/items/items.service.js", () => ({
   getUserItems: vi.fn(),
 }));
 
+vi.mock("./modules/notifications/notifications.service.js", () => ({
+  listNotifications: vi.fn(),
+}));
+
+vi.mock("./modules/blocks/blocks.service.js", () => ({
+  getBlockedUsers: vi.fn(),
+}));
+
+vi.mock("./modules/reviews/reviews.service.js", () => ({
+  getReviewsByUser: vi.fn(),
+}));
+
 import { app } from "./app.js";
 import { getAllCategories } from "./modules/categories/categories.service.js";
 import {
@@ -19,6 +34,31 @@ import {
 } from "./modules/items/items.service.js";
 
 describe("API routes", () => {
+  it("GET /notifications requires authentication", async () => {
+  const res = await request(app).get("/api/v1/notifications");
+
+  expect(res.status).toBe(401);
+});
+
+it("GET /users/me/blocks requires authentication", async () => {
+  const res = await request(app).get("/api/v1/users/me/blocks");
+
+  expect(res.status).toBe(401);
+});
+
+it("GET /profiles/:userId/reviews returns reviews", async () => {
+  const userId = "123e4567-e89b-42d3-a456-426614174000";
+
+  vi.mocked(getReviewsByUser).mockResolvedValue([] as never);
+
+  const res = await request(app).get(`/api/v1/profiles/${userId}/reviews`);
+
+  expect(res.status).toBe(200);
+  expect(res.body).toEqual({
+    success: true,
+    data: [],
+  });
+  });
   beforeEach(() => {
     vi.clearAllMocks();
   });

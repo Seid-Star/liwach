@@ -1,6 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { db } from "../../database/db.js";
 import { blocks } from "../../database/schema/trust.js";
+import { users, profiles } from "../../database/schema/identity.js";
 
 // Check whether one user has blocked another.
 export async function isBlocked(
@@ -19,6 +20,21 @@ export async function isBlocked(
     .limit(1);
 
   return result.length > 0;
+}
+
+export async function getBlockedUsers(blockerId: string) {
+  return db
+    .select({
+      id: users.id,
+      username: users.username,
+      fullName: profiles.fullName,
+      avatarKey: profiles.avatarKey,
+      blockedAt: blocks.createdAt,
+    })
+    .from(blocks)
+    .innerJoin(users, eq(blocks.blockedId, users.id))
+    .leftJoin(profiles, eq(profiles.userId, users.id))
+    .where(eq(blocks.blockerId, blockerId));
 }
 
 // Block another user.
